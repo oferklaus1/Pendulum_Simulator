@@ -1,0 +1,20 @@
+# Visual Studio & .NET MAUI
+.vs/
+**/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.tmp
+*.Backup.tmp
+
+# Python
+.venv/
+**/__pycache__/
+*.pyc
+
+# Model weights / binaries
+models/
+*.pt
+*.pth
+*.onnx
