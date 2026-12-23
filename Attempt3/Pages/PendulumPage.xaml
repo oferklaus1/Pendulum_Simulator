@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Attempt3.Converters"
+             x:Class="Attempt3.Pages.PendulumPage"
+             Title="PendulumPage">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:RadiansToDegreesConverter x:Key="RadToDeg" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Spacing="10">
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+            <Border Stroke="Gray" StrokeThickness="1" Padding="8,4">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6" />
+                </Border.StrokeShape>
+                <Label Text="{Binding ElapsedSeconds, StringFormat='{0:F2} s'}"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center" />
+            </Border>
+
+            <Border Stroke="Gray" StrokeThickness="1" Padding="8,4">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6" />
+                </Border.StrokeShape>
+                <Label Text="{Binding P.angle, Converter={StaticResource RadToDeg}, StringFormat='{0:F2}°'}"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center" />
+            </Border>
+
+            <Border Stroke="Gray" StrokeThickness="1" Padding="8,4" IsVisible="{Binding ShowKinematics}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6" />
+                </Border.StrokeShape>
+                <Label Text="{Binding SpeedText}"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center" />
+            </Border>
+
+            <Border Stroke="Gray" StrokeThickness="1" Padding="8,4" IsVisible="{Binding ShowKinematics}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6" />
+                </Border.StrokeShape>
+                <Label Text="{Binding AccelerationText}"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center" />
+            </Border>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+            <Button x:Name="startBtn" Text="Start" BackgroundColor="Azure" TextColor="Blue" Clicked="OnStartClicked" />
+            <Button x:Name="stopBtn" Text="Stop" BackgroundColor="Azure" TextColor="Blue" Clicked="OnPauseClicked" />
+            <Button x:Name="resetBtn" Text="Reset" BackgroundColor="Azure" TextColor="Blue" Clicked="OnResetClicked" />
+        </HorizontalStackLayout>
+
+        <Button x:Name="mainMenuBtn"
+                Text="To Main Menu"
+                HorizontalOptions="Center"
+                BackgroundColor="Azure"
+                TextColor="Blue"
+                Clicked="OnMainMenuClicked" />
+
+        <Grid HeightRequest="240"
+              WidthRequest="240"
+              HorizontalOptions="Center"
+              AnchorX="0.5"
+              AnchorY="0"
+              Rotation="{Binding NegativeDegrees}">
+            <BoxView Color="DimGray"
+                     WidthRequest="4"
+                     HeightRequest="170"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Start" />
+
+            <Border BackgroundColor="DodgerBlue"
+                    WidthRequest="36"
+                    HeightRequest="36"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Start"
+                    TranslationY="165">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+            </Border>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>

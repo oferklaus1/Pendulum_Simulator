@@ -70,4 +70,8 @@
 	  </MauiXaml>
 	</ItemGroup>
 
+<ItemGroup Condition="Exists('pinn.local.json')">
+  <None Include="pinn.local.json" CopyToOutputDirectory="PreserveNewest" />
+</ItemGroup>
+
 </Project>

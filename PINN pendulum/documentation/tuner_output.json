@@ -1,0 +1,262 @@
+[
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 1.5707963267948966,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.0001,
+            "batch_size": 128,
+            "ic_weight": 5.0,
+            "time_required": 28.59588690000237
+        },
+        "score": 2.6688690185546875
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 1.5707963267948966,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.0001,
+            "batch_size": 256,
+            "ic_weight": 5.0,
+            "time_required": 46.141521699988516
+        },
+        "score": 2.4253790378570557
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 1.5707963267948966,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.001,
+            "batch_size": 128,
+            "ic_weight": 10.0,
+            "time_required": 44.274684600008186
+        },
+        "score": 0.8608716726303101
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 1.5707963267948966,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.001,
+            "batch_size": 256,
+            "ic_weight": 5.0,
+            "time_required": 81.64503890002379
+        },
+        "score": 0.7423436641693115
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 2.0,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 256,
+            "ic_weight": 5.0,
+            "time_required": 88.84116260000155
+        },
+        "score": 2.676623582839966
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 2.0,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.001,
+            "batch_size": 256,
+            "ic_weight": 7.0,
+            "time_required": 86.47392360001686
+        },
+        "score": 1.706331491470337
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 2.0,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.001,
+            "batch_size": 256,
+            "ic_weight": 5.0,
+            "time_required": 70.02638519997708
+        },
+        "score": 0.6299856305122375
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 0.0,
+        "omega_0": 2.5,
+        "best_cfg": {
+            "lr": 0.0001,
+            "batch_size": 256,
+            "ic_weight": 10.0,
+            "time_required": 76.34226450001006
+        },
+        "score": 1.0560925006866455
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 0.0,
+        "omega_0": 2.5,
+        "best_cfg": {
+            "lr": 0.0001,
+            "batch_size": 256,
+            "ic_weight": 10.0,
+            "time_required": 72.18720640000538
+        },
+        "score": 1.0016820430755615
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 0.0,
+        "omega_0": 2.5,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 256,
+            "ic_weight": 7.0,
+            "time_required": 72.21898800000781
+        },
+        "score": 0.5953617691993713
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 0.0,
+        "omega_0": 2.5,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 256,
+            "ic_weight": 5.0,
+            "time_required": 62.05556649999926
+        },
+        "score": 0.5838903188705444
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 1.5707963267948966,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 128,
+            "ic_weight": 10.0,
+            "time_required": 74.95454529998824
+        },
+        "score": 1.7485005855560303
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 1.5707963267948966,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 128,
+            "ic_weight": 5.0,
+            "time_required": 75.39307660001214
+        },
+        "score": 1.7293232679367065
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 1.5707963267948966,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 128,
+            "ic_weight": 10.0,
+            "time_required": 78.40187269999296
+        },
+        "score": 1.6609259843826294
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 1.5707963267948966,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 128,
+            "ic_weight": 5.0,
+            "time_required": 77.3427005999838
+        },
+        "score": 1.6536409854888916
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 2.0,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 128,
+            "ic_weight": 7.0,
+            "time_required": 86.55279449999216
+        },
+        "score": 2.3859071731567383
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 2.0,
+        "omega_0": 0.0,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 128,
+            "ic_weight": 10.0,
+            "time_required": 75.80639919999521
+        },
+        "score": 2.132847547531128
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 0.0,
+        "omega_0": 2.5,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 128,
+            "ic_weight": 10.0,
+            "time_required": 78.04123329999857
+        },
+        "score": 0.6352307796478271
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 0.0,
+        "omega_0": 2.5,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 128,
+            "ic_weight": 5.0,
+            "time_required": 81.27594759999192
+        },
+        "score": 0.6012157201766968
+    },
+    {
+        "gravity": 9.81,
+        "length": 1.0,
+        "theta_0": 0.0,
+        "omega_0": 2.5,
+        "best_cfg": {
+            "lr": 0.0005,
+            "batch_size": 128,
+            "ic_weight": 7.0,
+            "time_required": 82.69786630000453
+        },
+        "score": 0.5989582538604736
+    }
+]

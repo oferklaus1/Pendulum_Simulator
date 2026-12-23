@@ -1,8 +1,17 @@
-#this is a numerical ODE solver:
-from scipy.integrate import solve_ivp
 import numpy as np
-def reference_trajectory(t_eval: np.ndarray, g: float, L: float, theta0: float, omega0: float):
-    def rhs(_t, y):
+from scipy.integrate import solve_ivp
+
+
+def reference_trajectory(
+    t_eval: np.ndarray,
+    g: float,
+    L: float,
+    theta0: float,
+    omega0: float,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute a high-order numerical reference trajectory for the ideal pendulum."""
+
+    def rhs(_t: float, y: list[float]) -> list[float]:
         theta, omega = y
         return [omega, -(g / L) * np.sin(theta)]
 
@@ -15,5 +24,4 @@ def reference_trajectory(t_eval: np.ndarray, g: float, L: float, theta0: float, 
         rtol=1e-9,
         atol=1e-11,
     )
-    return sol.y[0], sol.y[1]  # true theta(t), true omega(t)
-
+    return sol.y[0], sol.y[1]

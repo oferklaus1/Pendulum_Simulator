@@ -4,17 +4,38 @@
 **/bin/
 **/obj/
 *.user
+*.userosscache
 *.suo
 *.tmp
 *.Backup.tmp
+AppPackages/
+BundleArtifacts/
 
 # Python
-.venv/
+**/.venv/
+venv/
 **/__pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
 
-# Model weights / binaries
+# JetBrains IDEs (PyCharm in my case)
+.idea/
+**/.idea/
+
+# Model weights, outputs & logs
 models/
 *.pt
 *.pth
 *.onnx
+pinn_result.json
+*.log
+
+# Local machine overrides (keep pinn.example.json tracked)
+pinn.local.json
+*.local.json
+
+#hyperparameter tuning result (will be added after a sufficient amount of data will be gathered):
+**/tuner_output.json

@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Attempt3.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+
+            <Label Text="Enter The Parameters to The Pendulum" HorizontalOptions="Center" />
+
+            <Grid ColumnDefinitions="Auto, *"
+                  RowDefinitions="Auto, Auto, Auto, Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="16"
+                  Padding="20">
+
+                <Label Grid.Row="0" Grid.Column="0"
+                       Text="Gravity in G"
+                       VerticalOptions="Center" />
+                <Entry x:Name="GravityEntry"
+                       Grid.Row="0" Grid.Column="1"
+                       Placeholder="9.81"
+                       Keyboard="Numeric" />
+
+                <Label Grid.Row="1" Grid.Column="0"
+                       Text="Rod Length in meters"
+                       VerticalOptions="Center" />
+                <Entry x:Name="LengthEntry"
+                       Grid.Row="1" Grid.Column="1"
+                       Placeholder="1"
+                       Keyboard="Numeric" />
+
+                <Label Grid.Row="2" Grid.Column="0"
+                       Text="Initial angle (deg)"
+                       VerticalOptions="Center" />
+                <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="4">
+                    <Label x:Name="AngleValueLabel"
+                           Text="{Binding Source={x:Reference AngleSlider}, Path=Value, StringFormat='{0:F1}°'}"
+                           HorizontalOptions="End" />
+                    <Slider x:Name="AngleSlider"
+                            Minimum="-30"
+                            Maximum="30"
+                            Value="15" />
+                </VerticalStackLayout>
+
+                <Label Grid.Row="3" Grid.Column="0"
+                       Text="Initial angular velocity in degrees/s"
+                       VerticalOptions="Center" />
+                <Entry x:Name="VelocityEntry"
+                       Grid.Row="3" Grid.Column="1"
+                       Placeholder="0"
+                       Keyboard="Numeric" />
+            </Grid>
+
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                <CheckBox x:Name="SmallAngleCheckBox"
+                          IsChecked="True"
+                          CheckedChanged="OnSmallAngleCheckedChanged"
+                          VerticalOptions="Center" />
+                <Label Text="Small Angle Approximation" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Button x:Name="toPendulum"
+                    Text="Go To Pendulum Page"
+                    SemanticProperties.Hint="Opens a simulation of a pendulum"
+                    Clicked="OnPendulumClicked"
+                    HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

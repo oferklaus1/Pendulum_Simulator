@@ -1,74 +1,116 @@
-#choose the best parameters for efficient model training
-import random
-import torch
+import json
 import math
-from main import Predictor
+import os
+import random
+import time
+import torch
+from network import Predictor
 
 
-def tune_hyperparameters(starting_conditions, t_max: float = 5.0, trials: int = 20, steps_per_trial: int = 500):
-    candidates_lr = [1e-3, 3e-4, 5e-4, 1e-4] #learning rates
-    candidates_bs = [32, 64, 128, 256, 512] #candidate batch sizes
-    candidates_ic_w = [5.0, 10.0, 20.0, 50.0] #weights for the initial condition
+def tune_hyperparameters(
+    starting_conditions: list[tuple[float, float, float, float]],
+    t_max: float = 5.0,
+    trials: int = 10,
+    steps_per_trial: int = 1500,
+    save_address: str = "./documentation/tuner_output.json",
+) -> None:
+    """Run random hyperparameter search and append best results per condition."""
+    candidates_lr = [5e-4]
+    candidates_bs = [128]
+    candidates_ic_w = [5.0, 7.0, 10.0]
 
-    g, l, theta_0, omega_0 = starting_conditions
+    torch.manual_seed(42)
+    random.seed(42)
 
-    best_score = float("inf")
-    best_cfg = None
+    for condition in starting_conditions:
+        abs_start = start = time.perf_counter()
+        g, l, theta_0, omega_0 = condition
+        print(f"tuning g={g}, l={l}, theta_0={theta_0}, omega_0={omega_0}")
 
-    for _ in range(trials):
-        lr = random.choice(candidates_lr)
-        bs = random.choice(candidates_bs)
-        ic_w = random.choice(candidates_ic_w)
-
-        model = Predictor(g=g, l=l, theta_0=theta_0, omega_0=omega_0, weight=ic_w, n_zero=bs//16, training_steps=steps_per_trial, learning_rate=lr)
-
-        for _ in range(steps_per_trial):
-            model.train_loop(batch_size=bs, t_max=t_max)
-
-        # Evaluate on a fixed validation batch (including t=0)
-        torch.manual_seed(42)
+        best_score = float("inf")
+        best_cfg = None
         val_t = torch.linspace(0.0, t_max, 128, dtype=torch.float32).unsqueeze(-1).requires_grad_(True)
-        val_pred = model(val_t)
-        val_loss = model.calculate_loss(val_t, val_pred).item()
 
-        print(f"Trial lr={lr}, bs={bs}, ic_w={ic_w} -> val_loss={val_loss:.6f}")
-        if val_loss < best_score:
-            best_score = val_loss
-            best_cfg = {"lr": lr, "batch_size": bs, "ic_weight": ic_w}
+        for _ in range(trials):
+            lr = random.choice(candidates_lr)
+            bs = random.choice(candidates_bs)
+            ic_w = random.choice(candidates_ic_w)
 
-    print(f"Best config: {best_cfg} (val_loss={best_score:.6f})")
-    return best_cfg
+            model = Predictor(
+                g=g,
+                l=l,
+                theta_0=theta_0,
+                omega_0=omega_0,
+                weight=ic_w,
+                n_zero=max(1, bs // 16),
+                training_steps=steps_per_trial,
+                learning_rate=lr,
+                t_max=t_max,
+            )
+
+            for _ in range(steps_per_trial):
+                model.train_loop(batch_size=bs, t_max=t_max)
+
+            model.eval()
+            val_pred = model(val_t)
+            model.compute_derivatives(val_t, val_pred)
+            init_loss = model.initial_loss(val_t, val_pred)
+            inc_loss = model.incremental_loss(val_t, val_pred)
+            val_loss = (init_loss + inc_loss).item()
+            end = time.perf_counter()
+
+            print(
+                f"trial lr={lr}, bs={bs}, ic_w={ic_w} -> "
+                f"init_loss={init_loss.item():.6f}, val_loss={val_loss:.6f}, elapsed={end - start:.2f}s"
+            )
+
+            if val_loss < best_score:
+                best_score = val_loss
+                best_cfg = {
+                    "lr": lr,
+                    "batch_size": bs,
+                    "ic_weight": ic_w,
+                    "time_required": end - start,
+                }
+                record = {
+                    "gravity": g,
+                    "length": l,
+                    "theta_0": theta_0,
+                    "omega_0": omega_0,
+                    "best_cfg": best_cfg,
+                    "score": best_score,
+                }
+
+                out_dir = os.path.dirname(save_address) or "."
+                os.makedirs(out_dir, exist_ok=True)
+
+                existing = []
+                if os.path.exists(save_address):
+                    with open(save_address, "r", encoding="utf-8") as f:
+                        content = f.read().strip()
+                        if content:
+                            existing = json.loads(content)
+
+                existing.append(record)
+                with open(save_address, "w", encoding="utf-8") as f:
+                    json.dump(existing, f, indent=4)
+
+            start = end
+
+        final_end = time.perf_counter()
+        print(
+            f"best config: {best_cfg} (val_loss={best_score:.6f}), "
+            f"total elapsed={final_end - abs_start:.2f}s"
+        )
+
 
 if __name__ == "__main__":
-    T_MAX = 5
-    trials = 20
-    device = torch.device("cpu")
-    starting_conditions = [
-        # Baseline (current reference: g=9.81, L=1m, theta0=pi/2, omega0=0)
+    t_max = 5.0
+    trials = 8
+    output_path = "./documentation/tuner_output.json"
+    conditions = [
         (9.81, 1.0, math.pi / 2, 0.0),
-
-        # Small-angle near-linear regime
-        (9.81, 1.0, 0.25, 0.0),
-        (9.81, 1.0, -0.40, 0.5),
-
-        # Large-angle nonlinear swings
         (9.81, 1.0, 2.0, 0.0),
-        (9.81, 1.0, -2.2, -0.8),
-
-        # Non-zero initial push (higher energy / faster angular speed at t=0)
         (9.81, 1.0, 0.0, 2.5),
-        (9.81, 1.0, math.pi / 3, -1.8),
-
-        # Different pendulum lengths (changes natural period 2*pi*sqrt(L/g))
-        (9.81, 0.4, math.pi / 2, 0.0),  # shorter -> faster oscillation
-        (9.81, 2.5, math.pi / 2, 0.0),  # longer -> slower oscillation
-
-        # Different gravity (e.g., Moon ~1.62 m/s^2, Mars ~3.72 m/s^2)
-        (1.62, 1.0, math.pi / 2, 0.0),
-        (3.72, 1.0, 1.2, 0.6),
     ]
-    for condition in starting_conditions:
-        g, l, theta_0, omega_0 = condition
-        print(f"testing the models for gravity {g}, length {l}, theta_0={theta_0}, omega_0={omega_0}")
-        tune_hyperparameters(condition, T_MAX, trials, steps_per_trial=500)
-
+    tune_hyperparameters(conditions, t_max=t_max, trials=trials, steps_per_trial=4000, save_address=output_path)

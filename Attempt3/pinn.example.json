@@ -1,0 +1,7 @@
+{
+  "BaseDir": "",
+  "PythonExe1": ".venv",
+  "PythonExe2": "Scripts",
+  "PythonExe3": "python.exe",
+  "WorkerScript": "worker.py"
+}
